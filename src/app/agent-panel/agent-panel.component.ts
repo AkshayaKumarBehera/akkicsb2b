@@ -40,7 +40,13 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
   selector: 'app-agent-panel',
   standalone: true,
   schemas: [CUSTOM_ELEMENTS_SCHEMA],
-  template: `<occ-agent-panel #panel heading="Buying assistant" [attr.endpoint]="endpoint"></occ-agent-panel>`,
+  template: `<occ-agent-panel
+    #panel
+    heading="Buying assistant"
+    greeting="Hi! I can search the catalog, check stock, reorder past orders, request quotes and check out on your company account. What do you need?"
+    suggestions="A drill for concrete walls|Reorder my last order|Request a quote for 20 angle grinders|Which cost centres can I charge?|How much is delivery and how long does it take?"
+    [attr.endpoint]="endpoint"
+  ></occ-agent-panel>`,
 })
 export class AgentPanelComponent implements AfterViewInit, OnDestroy {
   readonly endpoint = AGENT_SERVICE_URL;
